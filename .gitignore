@@ -11,3 +11,5 @@ wheels/
 
 # Tooling caches
 .pytest_cache/
+
+results/
