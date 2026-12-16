@@ -1,4 +1,4 @@
-"""Joint key generation and key-share recovery (Section IV-A, Section VI-B)."""
+"""Joint key generation and key-share recovery (Section III-C, Section V-B)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def recover_key_share(cc, missing_id: int, present_officers, n_officers: int, re
 
     WARNING: the rebuilt share exists in full on whichever machine runs this
     function. That machine can then act as the missing officer in every future
-    decision, which is the single point of failure discussed in Section VI.
+    decision, which is the single point of failure discussed in Section V-B.
     """
     shares = {}
     for officer in present_officers:

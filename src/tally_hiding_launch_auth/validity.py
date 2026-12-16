@@ -1,4 +1,4 @@
-"""Homomorphic ballot-validity check (Section VI-A).
+"""Homomorphic ballot-validity check (Section III-E; analysis in Section V-A).
 
 For a vote v in Z_p (p prime), v * (v - 1) = 0 exactly when v is 0 or 1. After all
 ballots are fixed, the coordinator picks fresh random weights r_{i,s} in every

@@ -1,6 +1,6 @@
 """Crypto context: BFV parameters shared by every party.
 
-Paper: Section IV (protocol design) and the parameter table in Section V.
+Paper: Section III-D (protocol) and Table I in Section IV.
 """
 
 import math
