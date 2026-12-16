@@ -22,7 +22,7 @@ tally-hiding-launch-auth/
 │   ├── policy.py                     the approval rule as a polynomial over Z_p (plain and encrypted)
 │   ├── validity.py                   homomorphic check that every ballot is 0 or 1
 │   ├── protocol.py                   AuthorizationSession: the coordinator running a decision round
-│   └── demo.py                       `uv run tally-hiding-launch-auth`: honest rounds, a cheating officer, an offline officer
+│   └── demo.py                       `uv run tally-hiding-launch-auth`: honest rounds, cheating officers, an offline officer
 ├── tests/
 │   ├── test_policy.py                fast checks of the polynomial (no encryption)
 │   └── test_encrypted.py             end-to-end checks with real encryption (~40 s)
@@ -52,6 +52,7 @@ uv sync          # creates .venv with Python 3.13, openfhe, pytest and matplotli
 ```bash
 uv run tally-hiding-launch-auth                 # 3 officers, launch needs 2 approvals
 uv run tally-hiding-launch-auth -n 5 -t 3       # any committee size and threshold
+uv run tally-hiding-launch-auth --seed 42       # votes are shuffled every run; a seed repeats the order
 uv run pytest                                   # 37 tests, about 40 seconds
 uv run benchmarks/run_benchmarks.py             # about 3 minutes; rewrites results/benchmarks.csv
 uv run benchmarks/plot_results.py               # redraws results/figures/
