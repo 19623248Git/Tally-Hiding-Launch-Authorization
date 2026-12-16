@@ -1,17 +1,32 @@
 [project]
 name = "tally-hiding-launch-auth"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Tally-hiding launch authorization with threshold fully homomorphic encryption (OpenFHE prototype)"
 readme = "README.md"
 authors = [
     { name = "19623248Git", email = "13523032@std.stei.itb.ac.id" }
 ]
-requires-python = ">=3.14"
-dependencies = []
+# OpenFHE's only correctly tagged wheel (openfhe 1.6.1.1.24.4) is built for
+# CPython 3.13 on Linux x86_64 with glibc >= 2.39 (Ubuntu 24.04). There is no
+# build for 3.14, and the older "py3-none-any" wheels are mislabeled: each bundles
+# a native module for one specific Python, so it installs anywhere and then fails
+# at import time.
+requires-python = "==3.13.*"
+dependencies = ["openfhe>=1.6.1.1.24.4"]
 
 [project.scripts]
-tally-hiding-launch-auth = "tally_hiding_launch_auth:main"
+tally-hiding-launch-auth = "tally_hiding_launch_auth.demo:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "matplotlib>=3.9"]
 
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+# openfhe only publishes Linux x86_64 wheels, so don't try to resolve for anything else.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
